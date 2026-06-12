@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic To-Do WebApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #4CAF50;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #eee;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .actions button {
+      margin-left: 5px;
+      background: #333;
+    }
+    .actions button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>My To-Do WebApp</h1>
+  <div class="container">
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button onclick="addTask()">Add</button>
+
+    <h2>Pending Tasks</h2>
+    <ul id="pendingList"></ul>
+
+    <h2>Completed Tasks</h2>
+    <ul id="completedList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let taskText = document.getElementById("taskInput").value;
+      if (taskText.trim() === "") return;
+
+      let li = document.createElement("li");
+      li.textContent = taskText;
+
+      let actions = document.createElement("div");
+      actions.className = "actions";
+
+      let completeBtn = document.createElement("button");
+      completeBtn.textContent = "✔";
+      completeBtn.onclick = function() {
+        li.classList.add("completed");
+        document.getElementById("completedList").appendChild(li);
+        actions.removeChild(completeBtn);
+      };
+
+      let editBtn = document.createElement("button");
+      editBtn.textContent = "✎";
+      editBtn.onclick = function() {
+        let newTask = prompt("Edit task:", li.firstChild.textContent);
+        if (newTask) li.firstChild.textContent = newTask;
+      };
+
+      let deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "✖";
+      deleteBtn.onclick = function() {
+        li.remove();
+      };
+
+      actions.appendChild(completeBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+      li.appendChild(actions);
+
+      document.getElementById("pendingList").appendChild(li);
+      document.getElementById("taskInput").value = "";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Authentication</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #securePage {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username">
+    <input type="password" id="regPass" placeholder="Password">
+    <button onclick="register()">Register</button>
+
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <div id="securePage">
+      <h3>Welcome to the Secured Page!</h3>
+      <p>You are successfully logged in.</p>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    let users = {};
+
+    function register() {
+      let username = document.getElementById("regUser").value;
+      let password = document.getElementById("regPass").value;
+      if (username && password) {
+        users[username] = password;
+        alert("Registration successful!");
+        // Clear input fields after action
+        document.getElementById("regUser").value = "";
+        document.getElementById("regPass").value = "";
+      } else {
+        alert("Please enter both username and password.");
+      }
+    }
+
+    function login() {
+      let username = document.getElementById("loginUser").value;
+      let password = document.getElementById("loginPass").value;
+      if (users[username] && users[username] === password) {
+        document.getElementById("securePage").style.display = "block";
+        alert("Login successful!");
+        // Clear input fields after action
+        document.getElementById("loginUser").value = "";
+        document.getElementById("loginPass").value = "";
+      } else {
+        alert("Invalid username or password.");
+      }
+    }
+
+    function logout() {
+      document.getElementById("securePage").style.display = "none";
+      alert("Logged out successfully.");
+    }
+  </script>
+</body>
+</html>
